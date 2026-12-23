@@ -16,7 +16,10 @@ from typing import Any
 
 from dotenv import load_dotenv
 from google import genai
-from google.genai import errors
+from google.genai import types
+
+# client.interactions ném họ lỗi riêng này, errors.APIError công khai không bắt được
+from google.genai._interactions import APIError
 from pydantic import BaseModel, Field, ValidationError
 
 from ingest import ROOT
@@ -78,9 +81,17 @@ def to_result(raw: LLMAnswer, chunks: list[dict[str, Any]]) -> dict[str, Any]:
     return {"answer": raw.answer, "unit": raw.unit, "sources": sources, "found": True}
 
 
-def ask(question: str, client: genai.Client) -> dict[str, Any]:
+def connect(http_options: types.HttpOptions | None = None) -> genai.Client:
+    load_dotenv(ROOT / ".env")
+    if not (os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")):
+        sys.exit("Chưa có GEMINI_API_KEY. Chép .env.example thành .env rồi điền key.")
+    return genai.Client(http_options=http_options)
+
+
+def answer(
+    question: str, chunks: list[dict[str, Any]], client: genai.Client
+) -> dict[str, Any]:
     """{answer, unit, sources: [{part, page}], found}"""
-    chunks = retrieve(question)
     interaction = client.interactions.create(
         model=LLM,
         system_instruction=SYSTEM,
@@ -98,16 +109,20 @@ def ask(question: str, client: genai.Client) -> dict[str, Any]:
     return to_result(LLMAnswer.model_validate_json(interaction.output_text), chunks)
 
 
+def ask(question: str, client: genai.Client) -> dict[str, Any]:
+    return answer(question, retrieve(question), client)
+
+
 def format_result(result: dict[str, Any]) -> str:
     if not result["found"]:
         return NOT_FOUND
-    answer = result["answer"]
-    if isinstance(answer, float):
-        answer = f"{answer:.10g}"
-    elif isinstance(answer, list):
-        answer = ", ".join(answer)
+    value = result["answer"]
+    if isinstance(value, float):
+        value = f"{value:.10g}"
+    elif isinstance(value, list):
+        value = ", ".join(value)
     sources = "; ".join(f"{s['part']} trang {s['page']}" for s in result["sources"])
-    return f"{answer} {result['unit'] or ''}".strip() + f"\nNguồn: {sources}"
+    return f"{value} {result['unit'] or ''}".strip() + f"\nNguồn: {sources}"
 
 
 def main() -> None:
@@ -120,13 +135,11 @@ def main() -> None:
     parser.add_argument("--json", action="store_true", help="in kết quả dạng JSON")
     args = parser.parse_args()
 
-    load_dotenv(ROOT / ".env")
-    if not (os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")):
-        sys.exit("Chưa có GEMINI_API_KEY. Chép .env.example thành .env rồi điền key.")
+    client = connect()
     try:
-        result = ask(args.question, genai.Client())
-    except errors.APIError as e:
-        sys.exit(f"Gemini báo lỗi {e.code}: {e.message}")
+        result = ask(args.question, client)
+    except APIError as e:
+        sys.exit(f"Gemini báo lỗi: {e.message}")
     except (RuntimeError, ValidationError) as e:
         sys.exit(f"Không đọc được câu trả lời: {e}")
     print(json.dumps(result, ensure_ascii=False) if args.json else format_result(result))
