@@ -5,6 +5,7 @@ lại ở đây để sửa ký hiệu theo font và giữ chỉ số dưới (V
 """
 
 import sys
+from io import TextIOWrapper
 
 import pymupdf
 
@@ -153,7 +154,7 @@ def _grid(table, chars, lines):
             if cell is None or cell.x0 < x0 - _EDGE_TOLERANCE:
                 row.append("")
                 continue
-            key = tuple(cell)
+            key = (cell.x0, cell.y0, cell.x1, cell.y1)
             if key not in texts:
                 texts[key] = _cell_text(chars, cell)
             row.append(texts[key])
@@ -173,11 +174,12 @@ def page_tables(page: pymupdf.Page) -> list[list[list[str]]]:
 def pdf_tables(path: str) -> list[tuple[int, list[list[str]]]]:
     """Danh sách (số trang tính từ 1, bảng)."""
     with pymupdf.open(path) as doc:
-        return [(n, table) for n, page in enumerate(doc, 1) for table in page_tables(page)]
+        return [(n, table) for n, page in enumerate(doc.pages(), 1) for table in page_tables(page)]
 
 
 if __name__ == "__main__":
-    sys.stdout.reconfigure(encoding="utf-8")
+    if isinstance(sys.stdout, TextIOWrapper):
+        sys.stdout.reconfigure(encoding="utf-8")
     for path in sys.argv[1:]:
         for n, table in pdf_tables(path):
             print(f"===== {path} trang {n} =====")

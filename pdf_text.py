@@ -7,6 +7,7 @@ font là hai ký tự khác nhau.
 
 import sys
 import warnings
+from io import TextIOWrapper
 
 import pymupdf
 
@@ -50,7 +51,8 @@ def fix_symbols(text: str, font: str) -> str:
 
 def page_text(page: pymupdf.Page) -> str:
     """Giống page.get_text(), nhưng đã sửa ký hiệu."""
-    blocks = page.get_text("dict", flags=pymupdf.TEXTFLAGS_TEXT)["blocks"]
+    text_page = page.get_textpage(flags=pymupdf.TEXTFLAGS_TEXT)
+    blocks = text_page.extractDICT()["blocks"]
     return "".join(
         "".join(fix_symbols(s["text"], s["font"]) for s in line["spans"]) + "\n"
         for block in blocks
@@ -60,11 +62,12 @@ def page_text(page: pymupdf.Page) -> str:
 
 def pdf_pages(path: str) -> list[str]:
     with pymupdf.open(path) as doc:
-        return [page_text(page) for page in doc]
+        return [page_text(page) for page in doc.pages()]
 
 
 if __name__ == "__main__":
-    sys.stdout.reconfigure(encoding="utf-8")
+    if isinstance(sys.stdout, TextIOWrapper):
+        sys.stdout.reconfigure(encoding="utf-8")
     for path in sys.argv[1:]:
         print(f"===== {path} =====")
         print("".join(pdf_pages(path)))
