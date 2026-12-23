@@ -1,7 +1,7 @@
 """Cắt datasheet thành đoạn, tạo embedding BGE-M3, ghi vào Qdrant local.
 
-    python ingest.py            # nạp lại toàn bộ từ đầu
-    python ingest.py --show 10  # in ngẫu nhiên 10 đoạn đã lưu để soát
+    python src/ingest.py            # nạp lại toàn bộ từ đầu
+    python src/ingest.py --show 10  # in ngẫu nhiên 10 đoạn đã lưu để soát
 """
 
 import argparse
@@ -11,12 +11,16 @@ import sys
 from collections.abc import Callable
 from io import TextIOWrapper
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from qdrant_client import QdrantClient, models
 
 from pdf_text import pdf_pages
 
-ROOT = Path(__file__).parent
+if TYPE_CHECKING:
+    from sentence_transformers import SentenceTransformer
+
+ROOT = Path(__file__).parent.parent
 PDF_DIR = ROOT / "data" / "pdf"
 SOURCES = ROOT / "data" / "sources.csv"
 QDRANT_DIR = ROOT / "data" / "qdrant"
@@ -85,15 +89,20 @@ def build_chunks(count: CountTokens) -> list[dict]:
     ]
 
 
-def ingest() -> None:
+def load_model() -> "SentenceTransformer":
+    """BGE-M3 fp16. Lúc nạp và lúc tìm phải dùng chung một model."""
     import torch
     from sentence_transformers import SentenceTransformer
 
     if not torch.cuda.is_available():
         sys.exit("Cần GPU CUDA để chạy BGE-M3 ở fp16.")
-    model = SentenceTransformer(
+    return SentenceTransformer(
         MODEL, device="cuda", model_kwargs={"dtype": torch.float16}
     )
+
+
+def ingest() -> None:
+    model = load_model()
 
     def count(lines: list[str]) -> list[int]:
         ids = model.tokenizer(lines, add_special_tokens=False)["input_ids"]

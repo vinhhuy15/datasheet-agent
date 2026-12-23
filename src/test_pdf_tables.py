@@ -4,7 +4,7 @@ from pathlib import Path
 
 from pdf_tables import pdf_tables
 
-PDF_DIR = Path(__file__).parent / "data" / "pdf"
+PDF_DIR = Path(__file__).parent.parent / "data" / "pdf"
 
 
 @cache

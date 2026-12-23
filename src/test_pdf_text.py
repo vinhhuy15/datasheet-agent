@@ -4,7 +4,7 @@ from pathlib import Path
 
 from pdf_text import fix_symbols, pdf_pages
 
-PDF_DIR = Path(__file__).parent / "data" / "pdf"
+PDF_DIR = Path(__file__).parent.parent / "data" / "pdf"
 
 
 class FixSymbolsTest(unittest.TestCase):
