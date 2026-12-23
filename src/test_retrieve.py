@@ -2,7 +2,7 @@ import json
 import unittest
 
 from ingest import ROOT
-from retrieve import TOP_K, find_parts, known_parts, retrieve
+from retrieve import TOP_K, find_parts, find_unknown_parts, known_parts, retrieve
 
 
 class FindPartsTest(unittest.TestCase):
@@ -19,6 +19,30 @@ class FindPartsTest(unittest.TestCase):
     def test_similar_part_is_not_a_match(self):
         self.assertIn("IRLZ34", known_parts())
         self.assertEqual(find_parts("Rds(on) của IRLZ34N?"), [])
+
+    def test_unknown_parts(self):
+        for question, parts in [
+            ("Rds(on) của IRLZ34N?", ["IRLZ34N"]),
+            ("irf540 hay IRF540N?", ["IRF540"]),
+            ("So sánh AO3400, 2N7002, BSS138 với IRLZ44N", ["AO3400", "2N7002", "BSS138"]),
+            ("IRLZ44NPbF và STP16NF06 (vỏ TO-220)", []),
+            ("Vỏ TO220, TO247AC, SOT23, đạt AEC-Q101", []),
+            ("MOSFET 100V, 10A, VGS=10V, VGS10V, ID25A, TJ175°C, 20mΩ, 71nC, 1MHz", []),
+        ]:
+            self.assertEqual(find_unknown_parts(question), parts, question)
+
+    def test_no_known_part_is_blocked(self):
+        for part in known_parts():
+            self.assertEqual(find_unknown_parts(f"Qg của {part}?"), [])
+
+    def test_only_the_missing_part_is_blocked_on_dev(self):
+        lines = (ROOT / "data" / "questions.jsonl").read_text(encoding="utf-8")
+        blocked = [
+            q["id"]
+            for q in map(json.loads, lines.splitlines())
+            if q["split"] == "dev" and find_unknown_parts(q["question"])
+        ]
+        self.assertEqual(blocked, ["q030"])
 
     def test_benchmark_names_every_part_it_needs(self):
         lines = (ROOT / "data" / "questions.jsonl").read_text(encoding="utf-8")

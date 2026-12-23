@@ -1,6 +1,6 @@
 import unittest
 
-from ask import LLMAnswer, build_input, format_result, to_result
+from ask import LLMAnswer, answer, build_input, format_result, to_result
 
 CHUNKS = [
     {"part": "IRLZ44N", "page": 2, "text": "IRLZ44N\na"},
@@ -24,6 +24,10 @@ class AskTest(unittest.TestCase):
     def test_answer_without_real_source_is_rejected(self):
         for sources in ([], [0], [-1], [4]):
             self.assertEqual(result(sources=sources), EMPTY)
+
+    def test_unknown_part_never_reaches_the_llm(self):
+        # client None: nếu có gọi LLM thì test đã nổ
+        self.assertEqual(answer("Rds(on) của IRLZ34N?", CHUNKS, None), EMPTY)
 
     def test_not_found(self):
         self.assertEqual(result(found=False), EMPTY)

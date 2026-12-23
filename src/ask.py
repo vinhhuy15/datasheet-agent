@@ -23,10 +23,11 @@ from google.genai._interactions import APIError
 from pydantic import BaseModel, Field, ValidationError
 
 from ingest import ROOT
-from retrieve import retrieve
+from retrieve import find_unknown_parts, retrieve
 
 LLM = "gemini-3.5-flash-lite"
 NOT_FOUND = "không tìm thấy"
+NO_ANSWER = {"answer": None, "unit": None, "sources": [], "found": False}
 
 SYSTEM = """\
 Bạn trả lời câu hỏi về MOSFET, chỉ dựa vào các đoạn datasheet được cấp.
@@ -37,6 +38,8 @@ Bạn trả lời câu hỏi về MOSFET, chỉ dựa vào các đoạn datashee
   có đúng mã được hỏi; mã gần giống (khác một ký tự) là linh kiện khác.
 - Điều kiện đo trong câu hỏi (VGS, nhiệt độ...) phải khớp với datasheet. Datasheet
   không ghi điều kiện đó thì là không tìm thấy; không nội suy, không lấy mức gần nhất.
+- Dòng ID mà mạch đang chạy không phải điều kiện đo: Rds(on) đo ở dòng ID khác vẫn dùng
+  được để tính, miễn đúng VGS và nhiệt độ.
 - Phân biệt Min, Typ và Max. Cột được hỏi bị bỏ trống thì là không tìm thấy, không lấy
   cột khác thay thế. Bảng đã bị tách mỗi ô một dòng, nên hãy dò theo thứ tự tiêu đề cột.
 - Được tính toán từ các số có trong đoạn nếu câu hỏi yêu cầu.
@@ -77,7 +80,7 @@ def to_result(raw: LLMAnswer, chunks: list[dict[str, Any]]) -> dict[str, Any]:
             if source not in sources:
                 sources.append(source)
     if not raw.found or raw.answer is None or not sources:
-        return {"answer": None, "unit": None, "sources": [], "found": False}
+        return dict(NO_ANSWER)
     return {"answer": raw.answer, "unit": raw.unit, "sources": sources, "found": True}
 
 
@@ -92,6 +95,9 @@ def answer(
     question: str, chunks: list[dict[str, Any]], client: genai.Client
 ) -> dict[str, Any]:
     """{answer, unit, sources: [{part, page}], found}"""
+    # Chặn bằng code: chỉ dặn trong prompt thì LLM có lúc lấy số của mã gần giống
+    if find_unknown_parts(question):
+        return dict(NO_ANSWER)
     interaction = client.interactions.create(
         model=LLM,
         system_instruction=SYSTEM,

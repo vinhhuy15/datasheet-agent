@@ -19,6 +19,14 @@ from ingest import COLLECTION, QDRANT_DIR, SOURCES, load_model
 
 TOP_K = 5
 
+# Ít nhất 2 chữ cái rồi 2 chữ số (IRF540N, AO3400), hoặc kiểu 2N7002
+PART_LIKE = re.compile(r"[A-Z]{2,}\d{2,}[A-Z0-9]*|\dN\d{3,}[A-Z]*")
+# Cũng có dạng đó nhưng là kiểu vỏ, tiêu chuẩn, hoặc thông số viết liền (VGS10V)
+NOT_A_PART = re.compile(
+    r"(TO|SOT|SOIC|SO|SC|DFN|QFN|PQFN|LFPAK|AEC|IEC|ISO"
+    r"|VGS|VDS|VDD|VSD|VTH|RDS|ID|IDS|IDM|IDSS|IGSS|EAS|QG|QGS|QGD|TA|TC|TJ)\d"
+)
+
 # Nạp model mất vài giây, nên chỉ nạp một lần cho mọi câu hỏi
 _model = cache(load_model)
 
@@ -34,14 +42,27 @@ def known_parts() -> frozenset[str]:
         return frozenset(row["part"] for row in csv.DictReader(f))
 
 
+def _words(question: str) -> list[str]:
+    # PbF chỉ là hậu tố "không chì" khi đặt hàng, vẫn là cùng một con
+    words = re.findall(r"[A-Z0-9]+", question.upper())
+    return list(dict.fromkeys(w.removesuffix("PBF") for w in words))
+
+
 def find_parts(question: str) -> list[str]:
     """Các mã có trong kho được nhắc tới, theo thứ tự xuất hiện.
 
     So nguyên cả từ, nên IRLZ34N (không có trong kho) không bị nhận thành IRLZ34.
     """
-    # PbF chỉ là hậu tố "không chì" khi đặt hàng, vẫn là cùng một con
-    words = [w.removesuffix("PBF") for w in re.findall(r"[A-Z0-9]+", question.upper())]
-    return [w for w in dict.fromkeys(words) if w in known_parts()]
+    return [w for w in _words(question) if w in known_parts()]
+
+
+def find_unknown_parts(question: str) -> list[str]:
+    """Các từ trông như mã linh kiện nhưng không có trong kho."""
+    return [
+        w
+        for w in _words(question)
+        if PART_LIKE.fullmatch(w) and not NOT_A_PART.match(w) and w not in known_parts()
+    ]
 
 
 def retrieve(question: str, k: int = TOP_K) -> list[dict[str, Any]]:
