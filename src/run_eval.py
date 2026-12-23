@@ -165,7 +165,7 @@ def run(questions: list[dict[str, Any]], client: genai.Client) -> list[dict[str,
 # --- Báo cáo ---
 
 COLUMNS = {
-    "recall": f"Recall@{TOP_K}",
+    "recall": f"Recall@{TOP_K}",  # TOP_K đoạn cho mỗi mã được nhắc, xem retrieve()
     "answer": "Đúng đáp án",
     "source": "Đúng nguồn",
     "refusal": "Biết từ chối",
