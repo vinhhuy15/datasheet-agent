@@ -6,12 +6,35 @@ lại ở đây để sửa ký hiệu theo font và giữ chỉ số dưới (V
 
 import sys
 from io import TextIOWrapper
+from typing import NamedTuple
 
 import pymupdf
 
 from pdf_text import fix_symbols
 
+_MARGIN = 60.0  # bề rộng dò chữ bên phải bảng, tính bằng point
 _EDGE_TOLERANCE = 2.0  # hai mép ô gần nhau hơn mức này coi là một
+
+
+class Line(NamedTuple):
+    text: str
+    box: tuple[float, float, float, float]  # x0, y0, x1, y1 trên trang
+
+    @property
+    def y(self) -> float:
+        return (self.box[1] + self.box[3]) / 2
+
+
+class Cell(str):
+    """Chữ trong ô, kèm vị trí từng dòng để ghép các giá trị xếp chồng."""
+
+    lines: tuple[Line, ...]
+
+    def __new__(cls, lines=()):
+        lines = tuple(lines)
+        cell = super().__new__(cls, "\n".join(line.text for line in lines))
+        cell.lines = lines
+        return cell
 
 
 def _chars(page):
@@ -39,8 +62,8 @@ def _cell_text(chars, rect):
                 break
         else:
             lines.append([c[2], c[3], [c]])
-    texts = []
-    for _, size, members in sorted(lines, key=lambda l: l[0]):
+    out = []
+    for baseline, size, members in sorted(lines, key=lambda l: l[0]):
         text, right = "", None
         for c in sorted(members, key=lambda c: c[4]):
             if right is not None and c[4] - right > 0.2 * size:
@@ -48,8 +71,10 @@ def _cell_text(chars, rect):
             text += c[6]
             right = c[5]
         if text.strip():
-            texts.append(" ".join(text.split()))
-    return "\n".join(texts)
+            box = (min(c[4] for c in members), baseline - 0.8 * size,
+                   max(c[5] for c in members), baseline + 0.2 * size)
+            out.append(Line(" ".join(text.split()), box))
+    return Cell(out)
 
 
 def _missing_column_lines(page, tables):
@@ -75,10 +100,10 @@ def _missing_column_lines(page, tables):
 
 
 def _find(page):
-    tables = list(page.find_tables().tables)
+    tables = list(page.find_tables(use_layout=False).tables)
     extra = _missing_column_lines(page, tables)
     if extra:
-        tables = list(page.find_tables(add_lines=extra).tables)
+        tables = list(page.find_tables(add_lines=extra, use_layout=False).tables)
 
     # Đôi khi nửa trên của bảng bị bỏ sót: dò lại riêng phần trang phía trên
     for i, table in enumerate(tables):
@@ -86,7 +111,7 @@ def _find(page):
         clip = pymupdf.Rect(0, 0, page.rect.width, box.y0 - 5)
         if clip.height < 40:
             continue
-        for other in page.find_tables(clip=clip).tables:
+        for other in page.find_tables(clip=clip, use_layout=False).tables:
             bigger = pymupdf.Rect(other.bbox)
             if bigger.y0 < box.y0 - 20 and bigger.y1 >= box.y1 - 5:
                 tables[i] = other
@@ -132,7 +157,8 @@ def _join_merged(rows, xs, ys, lines):
             if end < len(rows) and not edge[col] and any(edge):
                 continue
             run = rows[start:end]
-            text = "\n".join(dict.fromkeys(r[col] for r in run if r[col]))
+            # Ô lặp lại cùng một chữ thì chỉ giữ một lần
+            text = Cell(line for c in {r[col]: r[col] for r in run if r[col]}.values() for line in c.lines)
             for r in run:
                 r[col] = text
             start = end
@@ -144,6 +170,7 @@ def _grid(table, chars, lines):
     ys = _edges([v for c in cells for v in (c.y0, c.y1)])
     texts = {}
     rows = []
+    margins = []
     for y0, y1 in zip(ys, ys[1:]):
         row = []
         for x0, x1 in zip(xs, xs[1:]):
@@ -152,26 +179,30 @@ def _grid(table, chars, lines):
             # Ô gộp dọc (đơn vị, điều kiện đo) lặp lại ở mọi dòng;
             # ô gộp ngang chỉ ghi ở cột đầu.
             if cell is None or cell.x0 < x0 - _EDGE_TOLERANCE:
-                row.append("")
+                row.append(Cell())
                 continue
             key = (cell.x0, cell.y0, cell.x1, cell.y1)
             if key not in texts:
                 texts[key] = _cell_text(chars, cell)
             row.append(texts[key])
         rows.append(row)
+        margins.append(_cell_text(chars, pymupdf.Rect(xs[-1], y0, xs[-1] + _MARGIN, y1)))
     _join_merged(rows, xs, ys, lines)
+    # Bảng không kẻ mép phải thì cột đơn vị nằm ngoài khung: lấy lại thành cột cuối
+    if not any(c.lower() in ("unit", "units") for row in rows for c in row):
+        rows = [[*row, margin] for row, margin in zip(rows, margins)]
     rows = [row for row in rows if any(row)]
-    keep = [i for i in range(len(xs) - 1) if any(r[i] for r in rows)]
+    keep = [i for i in range(len(rows[0]) if rows else 0) if any(r[i] for r in rows)]
     return [[r[i] for i in keep] for r in rows]
 
 
-def page_tables(page: pymupdf.Page) -> list[list[list[str]]]:
+def page_tables(page: pymupdf.Page) -> list[list[list[Cell]]]:
     chars, lines = _chars(page), _horizontal_lines(page)
     grids = [_grid(t, chars, lines) for t in _find(page)]
     return [g for g in grids if len(g) >= 2 and len(g[0]) >= 2]
 
 
-def pdf_tables(path: str) -> list[tuple[int, list[list[str]]]]:
+def pdf_tables(path: str) -> list[tuple[int, list[list[Cell]]]]:
     """Danh sách (số trang tính từ 1, bảng)."""
     with pymupdf.open(path) as doc:
         return [(n, table) for n, page in enumerate(doc.pages(), 1) for table in page_tables(page)]
