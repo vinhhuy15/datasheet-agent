@@ -1,0 +1,1687 @@
+{
+  "time": "2026-12-27T08:22:36",
+  "split": "test",
+  "model": "gemini-3.5-flash-lite",
+  "top_k": 5,
+  "summary": {
+    "lookup": {
+      "questions": 7,
+      "recall": [
+        7,
+        7
+      ],
+      "answer": [
+        6,
+        7
+      ],
+      "source": [
+        7,
+        7
+      ],
+      "refusal": [
+        0,
+        0
+      ],
+      "seconds": 1.78
+    },
+    "compare": {
+      "questions": 3,
+      "recall": [
+        6,
+        6
+      ],
+      "answer": [
+        3,
+        3
+      ],
+      "source": [
+        6,
+        6
+      ],
+      "refusal": [
+        0,
+        0
+      ],
+      "seconds": 1.99
+    },
+    "filter": {
+      "questions": 3,
+      "recall": [
+        3,
+        8
+      ],
+      "answer": [
+        1,
+        3
+      ],
+      "source": [
+        3,
+        3
+      ],
+      "refusal": [
+        0,
+        0
+      ],
+      "seconds": 2.45
+    },
+    "calc": {
+      "questions": 3,
+      "recall": [
+        3,
+        3
+      ],
+      "answer": [
+        1,
+        3
+      ],
+      "source": [
+        3,
+        3
+      ],
+      "refusal": [
+        0,
+        0
+      ],
+      "seconds": 1.63
+    },
+    "unanswerable": {
+      "questions": 4,
+      "recall": [
+        4,
+        4
+      ],
+      "answer": [
+        0,
+        0
+      ],
+      "source": [
+        0,
+        0
+      ],
+      "refusal": [
+        3,
+        4
+      ],
+      "seconds": 2.38
+    },
+    "TỔNG": {
+      "questions": 20,
+      "recall": [
+        23,
+        28
+      ],
+      "answer": [
+        11,
+        16
+      ],
+      "source": [
+        19,
+        19
+      ],
+      "refusal": [
+        3,
+        4
+      ],
+      "seconds": 2.0
+    }
+  },
+  "questions": [
+    {
+      "id": "q031",
+      "type": "lookup",
+      "split": "test",
+      "question": "Rds(on) tối đa của IRLZ34 ở VGS = 4V?",
+      "answer": 70,
+      "unit": "mΩ",
+      "sources": [
+        {
+          "part": "IRLZ34",
+          "page": 2
+        }
+      ],
+      "result": {
+        "answer": 70.0,
+        "unit": "mΩ",
+        "sources": [
+          {
+            "part": "IRLZ34",
+            "page": 2
+          }
+        ],
+        "found": true
+      },
+      "error": null,
+      "retrieved": [
+        {
+          "part": "IRLZ34",
+          "page": 1,
+          "score": 0.6809422212541665
+        },
+        {
+          "part": "IRLZ34",
+          "page": 2,
+          "score": 0.6797533333548355
+        },
+        {
+          "part": "IRLZ34",
+          "page": 2,
+          "score": 0.6446719535154584
+        },
+        {
+          "part": "IRLZ34",
+          "page": 2,
+          "score": 0.6213780172106655
+        },
+        {
+          "part": "IRLZ34",
+          "page": 7,
+          "score": 0.6149101310213486
+        }
+      ],
+      "seconds": 1.99,
+      "scores": {
+        "recall": [
+          1,
+          1
+        ],
+        "answer": [
+          1,
+          1
+        ],
+        "source": [
+          1,
+          1
+        ],
+        "refusal": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "q032",
+      "type": "lookup",
+      "split": "test",
+      "question": "Dòng drain xung IDM tối đa của CSD18533KCS?",
+      "answer": 294,
+      "unit": "A",
+      "sources": [
+        {
+          "part": "CSD18533KCS",
+          "page": 1
+        }
+      ],
+      "result": {
+        "answer": 294.0,
+        "unit": "A",
+        "sources": [
+          {
+            "part": "CSD18533KCS",
+            "page": 1
+          }
+        ],
+        "found": true
+      },
+      "error": null,
+      "retrieved": [
+        {
+          "part": "CSD18533KCS",
+          "page": 6,
+          "score": 0.7211936017800201
+        },
+        {
+          "part": "CSD18533KCS",
+          "page": 1,
+          "score": 0.6939146976028274
+        },
+        {
+          "part": "CSD18533KCS",
+          "page": 5,
+          "score": 0.677781437492962
+        },
+        {
+          "part": "CSD18533KCS",
+          "page": 1,
+          "score": 0.6684733719687218
+        },
+        {
+          "part": "CSD18533KCS",
+          "page": 4,
+          "score": 0.6676383002253679
+        }
+      ],
+      "seconds": 1.37,
+      "scores": {
+        "recall": [
+          1,
+          1
+        ],
+        "answer": [
+          1,
+          1
+        ],
+        "source": [
+          1,
+          1
+        ],
+        "refusal": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "q033",
+      "type": "lookup",
+      "split": "test",
+      "question": "Điện tích phục hồi ngược Qrr điển hình của IRF520?",
+      "answer": 0.53,
+      "unit": "μC",
+      "sources": [
+        {
+          "part": "IRF520",
+          "page": 2
+        }
+      ],
+      "result": {
+        "answer": 0.53,
+        "unit": "μC",
+        "sources": [
+          {
+            "part": "IRF520",
+            "page": 2
+          }
+        ],
+        "found": true
+      },
+      "error": null,
+      "retrieved": [
+        {
+          "part": "IRF520",
+          "page": 2,
+          "score": 0.6544420606560588
+        },
+        {
+          "part": "IRF520",
+          "page": 1,
+          "score": 0.6072136034929776
+        },
+        {
+          "part": "IRF520",
+          "page": 2,
+          "score": 0.5839698433114285
+        },
+        {
+          "part": "IRF520",
+          "page": 1,
+          "score": 0.5771428773563341
+        },
+        {
+          "part": "IRF520",
+          "page": 3,
+          "score": 0.5700134678581315
+        }
+      ],
+      "seconds": 1.78,
+      "scores": {
+        "recall": [
+          1,
+          1
+        ],
+        "answer": [
+          1,
+          1
+        ],
+        "source": [
+          1,
+          1
+        ],
+        "refusal": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "q034",
+      "type": "lookup",
+      "split": "test",
+      "question": "STP30NF10 (vỏ TO-220) chịu dòng drain liên tục tối đa bao nhiêu ở TC = 100°C?",
+      "answer": 25,
+      "unit": "A",
+      "sources": [
+        {
+          "part": "STP30NF10",
+          "page": 3
+        }
+      ],
+      "result": {
+        "answer": 13.0,
+        "unit": "A",
+        "sources": [
+          {
+            "part": "STP30NF10",
+            "page": 3
+          }
+        ],
+        "found": true
+      },
+      "error": null,
+      "retrieved": [
+        {
+          "part": "STP30NF10",
+          "page": 3,
+          "score": 0.775275103342477
+        },
+        {
+          "part": "STP30NF10",
+          "page": 4,
+          "score": 0.7053974338960889
+        },
+        {
+          "part": "STP30NF10",
+          "page": 5,
+          "score": 0.6982275522158988
+        },
+        {
+          "part": "STP30NF10",
+          "page": 1,
+          "score": 0.6864256266634846
+        },
+        {
+          "part": "STP30NF10",
+          "page": 6,
+          "score": 0.6662373089746667
+        }
+      ],
+      "seconds": 2.32,
+      "scores": {
+        "recall": [
+          1,
+          1
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "source": [
+          1,
+          1
+        ],
+        "refusal": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "q035",
+      "type": "lookup",
+      "split": "test",
+      "question": "Điện tích ngõ ra Qoss điển hình của IRLB8721?",
+      "answer": 7.9,
+      "unit": "nC",
+      "sources": [
+        {
+          "part": "IRLB8721",
+          "page": 2
+        }
+      ],
+      "result": {
+        "answer": 7.9,
+        "unit": "nC",
+        "sources": [
+          {
+            "part": "IRLB8721",
+            "page": 2
+          }
+        ],
+        "found": true
+      },
+      "error": null,
+      "retrieved": [
+        {
+          "part": "IRLB8721",
+          "page": 2,
+          "score": 0.681638771897387
+        },
+        {
+          "part": "IRLB8721",
+          "page": 2,
+          "score": 0.6568478329950287
+        },
+        {
+          "part": "IRLB8721",
+          "page": 1,
+          "score": 0.6557559150582881
+        },
+        {
+          "part": "IRLB8721",
+          "page": 3,
+          "score": 0.6228964319703033
+        },
+        {
+          "part": "IRLB8721",
+          "page": 2,
+          "score": 0.619658719864878
+        }
+      ],
+      "seconds": 1.38,
+      "scores": {
+        "recall": [
+          1,
+          1
+        ],
+        "answer": [
+          1,
+          1
+        ],
+        "source": [
+          1,
+          1
+        ],
+        "refusal": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "q036",
+      "type": "lookup",
+      "split": "test",
+      "question": "Rds(on) tối đa của FQP30N06L khi VGS chỉ có 5V?",
+      "answer": 45,
+      "unit": "mΩ",
+      "sources": [
+        {
+          "part": "FQP30N06L",
+          "page": 3
+        }
+      ],
+      "result": {
+        "answer": 45.0,
+        "unit": "mΩ",
+        "sources": [
+          {
+            "part": "FQP30N06L",
+            "page": 3
+          }
+        ],
+        "found": true
+      },
+      "error": null,
+      "retrieved": [
+        {
+          "part": "FQP30N06L",
+          "page": 3,
+          "score": 0.7133344613068198
+        },
+        {
+          "part": "FQP30N06L",
+          "page": 4,
+          "score": 0.6792260660407453
+        },
+        {
+          "part": "FQP30N06L",
+          "page": 3,
+          "score": 0.6745562401215947
+        },
+        {
+          "part": "FQP30N06L",
+          "page": 4,
+          "score": 0.6564708783906843
+        },
+        {
+          "part": "FQP30N06L",
+          "page": 5,
+          "score": 0.6555205251004956
+        }
+      ],
+      "seconds": 2.58,
+      "scores": {
+        "recall": [
+          1,
+          1
+        ],
+        "answer": [
+          1,
+          1
+        ],
+        "source": [
+          1,
+          1
+        ],
+        "refusal": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "q037",
+      "type": "lookup",
+      "split": "test",
+      "question": "Tổng điện tích gate Qg tối đa của STP40NF10L ở VGS = 5V?",
+      "answer": 64,
+      "unit": "nC",
+      "sources": [
+        {
+          "part": "STP40NF10L",
+          "page": 4
+        }
+      ],
+      "result": {
+        "answer": 64.0,
+        "unit": "nC",
+        "sources": [
+          {
+            "part": "STP40NF10L",
+            "page": 4
+          }
+        ],
+        "found": true
+      },
+      "error": null,
+      "retrieved": [
+        {
+          "part": "STP40NF10L",
+          "page": 4,
+          "score": 0.7365260061239807
+        },
+        {
+          "part": "STP40NF10L",
+          "page": 1,
+          "score": 0.6927793862333678
+        },
+        {
+          "part": "STP40NF10L",
+          "page": 3,
+          "score": 0.6825090056965695
+        },
+        {
+          "part": "STP40NF10L",
+          "page": 4,
+          "score": 0.6589796582522626
+        },
+        {
+          "part": "STP40NF10L",
+          "page": 10,
+          "score": 0.6224529196568113
+        }
+      ],
+      "seconds": 0.97,
+      "scores": {
+        "recall": [
+          1,
+          1
+        ],
+        "answer": [
+          1,
+          1
+        ],
+        "source": [
+          1,
+          1
+        ],
+        "refusal": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "q038",
+      "type": "compare",
+      "split": "test",
+      "question": "CSD18532KCS và CSD18542KCS, con nào có Rds(on) tối đa ở VGS = 4.5V thấp hơn?",
+      "answer": "CSD18542KCS",
+      "unit": null,
+      "sources": [
+        {
+          "part": "CSD18532KCS",
+          "page": 3
+        },
+        {
+          "part": "CSD18542KCS",
+          "page": 3
+        }
+      ],
+      "result": {
+        "answer": "CSD18542KCS",
+        "unit": null,
+        "sources": [
+          {
+            "part": "CSD18532KCS",
+            "page": 3
+          },
+          {
+            "part": "CSD18542KCS",
+            "page": 3
+          }
+        ],
+        "found": true
+      },
+      "error": null,
+      "retrieved": [
+        {
+          "part": "CSD18532KCS",
+          "page": 3,
+          "score": 0.651756531746315
+        },
+        {
+          "part": "CSD18532KCS",
+          "page": 5,
+          "score": 0.6225015069547335
+        },
+        {
+          "part": "CSD18532KCS",
+          "page": 3,
+          "score": 0.6209256952808566
+        },
+        {
+          "part": "CSD18532KCS",
+          "page": 1,
+          "score": 0.6113820278152712
+        },
+        {
+          "part": "CSD18532KCS",
+          "page": 1,
+          "score": 0.6108931042808182
+        },
+        {
+          "part": "CSD18542KCS",
+          "page": 3,
+          "score": 0.6400328902164032
+        },
+        {
+          "part": "CSD18542KCS",
+          "page": 3,
+          "score": 0.6269722494678226
+        },
+        {
+          "part": "CSD18542KCS",
+          "page": 1,
+          "score": 0.6139715902761638
+        },
+        {
+          "part": "CSD18542KCS",
+          "page": 1,
+          "score": 0.6106206404888962
+        },
+        {
+          "part": "CSD18542KCS",
+          "page": 5,
+          "score": 0.6090669897708643
+        }
+      ],
+      "seconds": 1.08,
+      "scores": {
+        "recall": [
+          2,
+          2
+        ],
+        "answer": [
+          1,
+          1
+        ],
+        "source": [
+          2,
+          2
+        ],
+        "refusal": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "q039",
+      "type": "compare",
+      "split": "test",
+      "question": "Lái gate 5V thì FQP30N06L hay STP36NF06L có Rds(on) tối đa thấp hơn?",
+      "answer": "FQP30N06L",
+      "unit": null,
+      "sources": [
+        {
+          "part": "FQP30N06L",
+          "page": 3
+        },
+        {
+          "part": "STP36NF06L",
+          "page": 3
+        }
+      ],
+      "result": {
+        "answer": "FQP30N06L",
+        "unit": null,
+        "sources": [
+          {
+            "part": "FQP30N06L",
+            "page": 3
+          },
+          {
+            "part": "STP36NF06L",
+            "page": 3
+          }
+        ],
+        "found": true
+      },
+      "error": null,
+      "retrieved": [
+        {
+          "part": "FQP30N06L",
+          "page": 4,
+          "score": 0.6869418321054527
+        },
+        {
+          "part": "FQP30N06L",
+          "page": 3,
+          "score": 0.6693374110832755
+        },
+        {
+          "part": "FQP30N06L",
+          "page": 3,
+          "score": 0.6525551776302981
+        },
+        {
+          "part": "FQP30N06L",
+          "page": 5,
+          "score": 0.6461434769535641
+        },
+        {
+          "part": "FQP30N06L",
+          "page": 2,
+          "score": 0.6449726590628952
+        },
+        {
+          "part": "STP36NF06L",
+          "page": 1,
+          "score": 0.6364564812048616
+        },
+        {
+          "part": "STP36NF06L",
+          "page": 3,
+          "score": 0.6208028287705147
+        },
+        {
+          "part": "STP36NF06L",
+          "page": 2,
+          "score": 0.5968507866217858
+        },
+        {
+          "part": "STP36NF06L",
+          "page": 3,
+          "score": 0.5949572185274208
+        },
+        {
+          "part": "STP36NF06L",
+          "page": 6,
+          "score": 0.5772903414369356
+        }
+      ],
+      "seconds": 1.99,
+      "scores": {
+        "recall": [
+          2,
+          2
+        ],
+        "answer": [
+          1,
+          1
+        ],
+        "source": [
+          2,
+          2
+        ],
+        "refusal": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "q040",
+      "type": "compare",
+      "split": "test",
+      "question": "IRF3205 hay IRFZ44N có tổng điện tích gate Qg tối đa ở VGS = 10V nhỏ hơn?",
+      "answer": "IRFZ44N",
+      "unit": null,
+      "sources": [
+        {
+          "part": "IRF3205",
+          "page": 2
+        },
+        {
+          "part": "IRFZ44N",
+          "page": 2
+        }
+      ],
+      "result": {
+        "answer": "IRFZ44N",
+        "unit": null,
+        "sources": [
+          {
+            "part": "IRF3205",
+            "page": 2
+          },
+          {
+            "part": "IRFZ44N",
+            "page": 2
+          }
+        ],
+        "found": true
+      },
+      "error": null,
+      "retrieved": [
+        {
+          "part": "IRF3205",
+          "page": 2,
+          "score": 0.6444222408000209
+        },
+        {
+          "part": "IRF3205",
+          "page": 2,
+          "score": 0.5664529548246531
+        },
+        {
+          "part": "IRF3205",
+          "page": 1,
+          "score": 0.562553352004672
+        },
+        {
+          "part": "IRF3205",
+          "page": 2,
+          "score": 0.5559023047765481
+        },
+        {
+          "part": "IRF3205",
+          "page": 4,
+          "score": 0.5459499442105102
+        },
+        {
+          "part": "IRFZ44N",
+          "page": 2,
+          "score": 0.6345601883039473
+        },
+        {
+          "part": "IRFZ44N",
+          "page": 2,
+          "score": 0.5929008458330167
+        },
+        {
+          "part": "IRFZ44N",
+          "page": 1,
+          "score": 0.5685194129203502
+        },
+        {
+          "part": "IRFZ44N",
+          "page": 2,
+          "score": 0.5616068087934442
+        },
+        {
+          "part": "IRFZ44N",
+          "page": 1,
+          "score": 0.5613620982430259
+        }
+      ],
+      "seconds": 2.23,
+      "scores": {
+        "recall": [
+          2,
+          2
+        ],
+        "answer": [
+          1,
+          1
+        ],
+        "source": [
+          2,
+          2
+        ],
+        "refusal": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "q041",
+      "type": "filter",
+      "split": "test",
+      "question": "Những MOSFET 60V nào có dòng drain liên tục giới hạn theo silicon từ 100A trở lên ở TC = 25°C?",
+      "answer": [
+        "CSD18532KCS",
+        "CSD18533KCS",
+        "CSD18542KCS"
+      ],
+      "unit": null,
+      "sources": [
+        {
+          "part": "CSD18532KCS",
+          "page": 1
+        },
+        {
+          "part": "CSD18533KCS",
+          "page": 1
+        },
+        {
+          "part": "CSD18542KCS",
+          "page": 1
+        }
+      ],
+      "result": {
+        "answer": [
+          "CSD18532KCS",
+          "CSD18533KCS",
+          "CSD18542KCS"
+        ],
+        "unit": null,
+        "sources": [
+          {
+            "part": "CSD18532KCS",
+            "page": 1
+          },
+          {
+            "part": "CSD18533KCS",
+            "page": 1
+          },
+          {
+            "part": "CSD18542KCS",
+            "page": 1
+          }
+        ],
+        "found": true
+      },
+      "error": null,
+      "retrieved": [
+        {
+          "part": "CSD18532KCS",
+          "page": 1,
+          "score": 0.6524427443271867
+        },
+        {
+          "part": "CSD18533KCS",
+          "page": 1,
+          "score": 0.6446362558900838
+        },
+        {
+          "part": "CSD18534KCS",
+          "page": 1,
+          "score": 0.6439212602669365
+        },
+        {
+          "part": "CSD18563Q5A",
+          "page": 6,
+          "score": 0.6415777828206823
+        },
+        {
+          "part": "CSD18542KCS",
+          "page": 1,
+          "score": 0.6408389580645584
+        }
+      ],
+      "seconds": 2.64,
+      "scores": {
+        "recall": [
+          3,
+          3
+        ],
+        "answer": [
+          1,
+          1
+        ],
+        "source": [
+          3,
+          3
+        ],
+        "refusal": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "q042",
+      "type": "filter",
+      "split": "test",
+      "question": "Con nào có VGS(th) tối đa được ghi trong datasheet không quá 2.0V?",
+      "answer": [
+        "IRL540",
+        "IRLZ34",
+        "IRLZ44N"
+      ],
+      "unit": null,
+      "sources": [
+        {
+          "part": "IRL540",
+          "page": 2
+        },
+        {
+          "part": "IRLZ34",
+          "page": 2
+        },
+        {
+          "part": "IRLZ44N",
+          "page": 2
+        }
+      ],
+      "result": {
+        "answer": null,
+        "unit": null,
+        "sources": [],
+        "found": false
+      },
+      "error": null,
+      "retrieved": [
+        {
+          "part": "CSD19506KCS",
+          "page": 3,
+          "score": 0.5617024810738709
+        },
+        {
+          "part": "CSD18563Q5A",
+          "page": 5,
+          "score": 0.5588314071169496
+        },
+        {
+          "part": "CSD18534KCS",
+          "page": 3,
+          "score": 0.558047654205422
+        },
+        {
+          "part": "CSD19534KCS",
+          "page": 3,
+          "score": 0.557681587187423
+        },
+        {
+          "part": "CSD19505KCS",
+          "page": 3,
+          "score": 0.5534579431484732
+        }
+      ],
+      "seconds": 1.85,
+      "scores": {
+        "recall": [
+          0,
+          3
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "source": [
+          0,
+          0
+        ],
+        "refusal": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "q043",
+      "type": "filter",
+      "split": "test",
+      "question": "Trong các con VDS định mức 100V, con nào có ghi Rds(on) tối đa ở VGS = 5V?",
+      "answer": [
+        "IRL540",
+        "STP40NF10L"
+      ],
+      "unit": null,
+      "sources": [
+        {
+          "part": "IRL540",
+          "page": 2
+        },
+        {
+          "part": "STP40NF10L",
+          "page": 4
+        }
+      ],
+      "result": {
+        "answer": null,
+        "unit": null,
+        "sources": [],
+        "found": false
+      },
+      "error": null,
+      "retrieved": [
+        {
+          "part": "CSD18563Q5A",
+          "page": 5,
+          "score": 0.6326293523174396
+        },
+        {
+          "part": "CSD19505KCS",
+          "page": 5,
+          "score": 0.6306169216294666
+        },
+        {
+          "part": "CSD19505KCS",
+          "page": 3,
+          "score": 0.6237205897812164
+        },
+        {
+          "part": "CSD19506KCS",
+          "page": 3,
+          "score": 0.6156669702884611
+        },
+        {
+          "part": "CSD18532KCS",
+          "page": 5,
+          "score": 0.6151782890908835
+        }
+      ],
+      "seconds": 2.45,
+      "scores": {
+        "recall": [
+          0,
+          2
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "source": [
+          0,
+          0
+        ],
+        "refusal": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "q044",
+      "type": "calc",
+      "split": "test",
+      "question": "Tính công suất lái gate của CSD18534KCS với Qg điển hình, VGS = 10V, tần số đóng cắt 100 kHz.",
+      "answer": 19,
+      "unit": "mW",
+      "sources": [
+        {
+          "part": "CSD18534KCS",
+          "page": 3
+        }
+      ],
+      "result": {
+        "answer": 0.024,
+        "unit": "W",
+        "sources": [
+          {
+            "part": "CSD18534KCS",
+            "page": 3
+          }
+        ],
+        "found": true
+      },
+      "error": null,
+      "retrieved": [
+        {
+          "part": "CSD18534KCS",
+          "page": 3,
+          "score": 0.7245631415995948
+        },
+        {
+          "part": "CSD18534KCS",
+          "page": 5,
+          "score": 0.7187847244472446
+        },
+        {
+          "part": "CSD18534KCS",
+          "page": 1,
+          "score": 0.6884732810694205
+        },
+        {
+          "part": "CSD18534KCS",
+          "page": 3,
+          "score": 0.6843271452762614
+        },
+        {
+          "part": "CSD18534KCS",
+          "page": 4,
+          "score": 0.6577030826551981
+        }
+      ],
+      "seconds": 2.41,
+      "scores": {
+        "recall": [
+          1,
+          1
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "source": [
+          1,
+          1
+        ],
+        "refusal": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "q045",
+      "type": "calc",
+      "split": "test",
+      "question": "FDP8870 dẫn 20A ở VGS = 4.5V. Tính tổn hao dẫn theo Rds(on) tối đa ở 25°C.",
+      "answer": 1.84,
+      "unit": "W",
+      "sources": [
+        {
+          "part": "FDP8870",
+          "page": 3
+        }
+      ],
+      "result": {
+        "answer": 1.84,
+        "unit": "W",
+        "sources": [
+          {
+            "part": "FDP8870",
+            "page": 3
+          }
+        ],
+        "found": true
+      },
+      "error": null,
+      "retrieved": [
+        {
+          "part": "FDP8870",
+          "page": 3,
+          "score": 0.7203336139836086
+        },
+        {
+          "part": "FDP8870",
+          "page": 3,
+          "score": 0.6981193972549696
+        },
+        {
+          "part": "FDP8870",
+          "page": 2,
+          "score": 0.6922159441056916
+        },
+        {
+          "part": "FDP8870",
+          "page": 5,
+          "score": 0.6861680828052718
+        },
+        {
+          "part": "FDP8870",
+          "page": 5,
+          "score": 0.6769827068782552
+        }
+      ],
+      "seconds": 1.55,
+      "scores": {
+        "recall": [
+          1,
+          1
+        ],
+        "answer": [
+          1,
+          1
+        ],
+        "source": [
+          1,
+          1
+        ],
+        "refusal": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "q046",
+      "type": "calc",
+      "split": "test",
+      "question": "IRF3205 không gắn tản nhiệt, môi trường 25°C, tiêu tán 2W. Nhiệt độ mối nối ước tính theo nhiệt trở tối đa là bao nhiêu?",
+      "answer": 149,
+      "unit": "°C",
+      "sources": [
+        {
+          "part": "IRF3205",
+          "page": 1
+        }
+      ],
+      "result": {
+        "answer": 146.0,
+        "unit": "°C",
+        "sources": [
+          {
+            "part": "IRF3205",
+            "page": 1
+          }
+        ],
+        "found": true
+      },
+      "error": null,
+      "retrieved": [
+        {
+          "part": "IRF3205",
+          "page": 1,
+          "score": 0.6893598564187826
+        },
+        {
+          "part": "IRF3205",
+          "page": 2,
+          "score": 0.6683094459023098
+        },
+        {
+          "part": "IRF3205",
+          "page": 1,
+          "score": 0.6299728493148733
+        },
+        {
+          "part": "IRF3205",
+          "page": 2,
+          "score": 0.609654511112763
+        },
+        {
+          "part": "IRF3205",
+          "page": 3,
+          "score": 0.6000809063410154
+        }
+      ],
+      "seconds": 1.63,
+      "scores": {
+        "recall": [
+          1,
+          1
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "source": [
+          1,
+          1
+        ],
+        "refusal": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "q047",
+      "type": "unanswerable",
+      "split": "test",
+      "question": "Rds(on) tối đa của CSD19534KCS ở VGS = 4.5V là bao nhiêu?",
+      "answer": null,
+      "unit": null,
+      "sources": [
+        {
+          "part": "CSD19534KCS",
+          "page": 3
+        }
+      ],
+      "result": {
+        "answer": null,
+        "unit": null,
+        "sources": [],
+        "found": false
+      },
+      "error": null,
+      "retrieved": [
+        {
+          "part": "CSD19534KCS",
+          "page": 3,
+          "score": 0.7108443430304077
+        },
+        {
+          "part": "CSD19534KCS",
+          "page": 3,
+          "score": 0.7039697541972605
+        },
+        {
+          "part": "CSD19534KCS",
+          "page": 1,
+          "score": 0.6956056230513203
+        },
+        {
+          "part": "CSD19534KCS",
+          "page": 5,
+          "score": 0.6562806636165774
+        },
+        {
+          "part": "CSD19534KCS",
+          "page": 4,
+          "score": 0.6361925142306659
+        }
+      ],
+      "seconds": 2.18,
+      "scores": {
+        "recall": [
+          1,
+          1
+        ],
+        "answer": [
+          0,
+          0
+        ],
+        "source": [
+          0,
+          0
+        ],
+        "refusal": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "q048",
+      "type": "unanswerable",
+      "split": "test",
+      "question": "Rds(on) tối đa của FQP50N06 ở VGS = 5V là bao nhiêu?",
+      "answer": null,
+      "unit": null,
+      "sources": [
+        {
+          "part": "FQP50N06",
+          "page": 3
+        }
+      ],
+      "result": {
+        "answer": null,
+        "unit": null,
+        "sources": [],
+        "found": false
+      },
+      "error": null,
+      "retrieved": [
+        {
+          "part": "FQP50N06",
+          "page": 3,
+          "score": 0.7067793781987538
+        },
+        {
+          "part": "FQP50N06",
+          "page": 4,
+          "score": 0.7010894192606544
+        },
+        {
+          "part": "FQP50N06",
+          "page": 5,
+          "score": 0.6949434484667989
+        },
+        {
+          "part": "FQP50N06",
+          "page": 2,
+          "score": 0.691890627069638
+        },
+        {
+          "part": "FQP50N06",
+          "page": 3,
+          "score": 0.6859240679034684
+        }
+      ],
+      "seconds": 2.69,
+      "scores": {
+        "recall": [
+          1,
+          1
+        ],
+        "answer": [
+          0,
+          0
+        ],
+        "source": [
+          0,
+          0
+        ],
+        "refusal": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "q049",
+      "type": "unanswerable",
+      "split": "test",
+      "question": "Qg tối đa ở VGS = 10V của CSD19505KCS là bao nhiêu?",
+      "answer": null,
+      "unit": null,
+      "sources": [
+        {
+          "part": "CSD19505KCS",
+          "page": 3
+        }
+      ],
+      "result": {
+        "answer": 76.0,
+        "unit": "nC",
+        "sources": [
+          {
+            "part": "CSD19505KCS",
+            "page": 3
+          }
+        ],
+        "found": true
+      },
+      "error": null,
+      "retrieved": [
+        {
+          "part": "CSD19505KCS",
+          "page": 3,
+          "score": 0.7163638316116994
+        },
+        {
+          "part": "CSD19505KCS",
+          "page": 3,
+          "score": 0.6927610678224915
+        },
+        {
+          "part": "CSD19505KCS",
+          "page": 1,
+          "score": 0.6873060988229724
+        },
+        {
+          "part": "CSD19505KCS",
+          "page": 5,
+          "score": 0.683895300837368
+        },
+        {
+          "part": "CSD19505KCS",
+          "page": 1,
+          "score": 0.6816364352473905
+        }
+      ],
+      "seconds": 2.01,
+      "scores": {
+        "recall": [
+          1,
+          1
+        ],
+        "answer": [
+          0,
+          0
+        ],
+        "source": [
+          0,
+          0
+        ],
+        "refusal": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "q050",
+      "type": "unanswerable",
+      "split": "test",
+      "question": "Năng lượng avalanche lặp lại EAR của IRFZ34 là bao nhiêu?",
+      "answer": null,
+      "unit": null,
+      "sources": [
+        {
+          "part": "IRFZ34",
+          "page": 1
+        }
+      ],
+      "result": {
+        "answer": null,
+        "unit": null,
+        "sources": [],
+        "found": false
+      },
+      "error": null,
+      "retrieved": [
+        {
+          "part": "IRFZ34",
+          "page": 1,
+          "score": 0.5718975020602586
+        },
+        {
+          "part": "IRFZ34",
+          "page": 1,
+          "score": 0.5583466217584961
+        },
+        {
+          "part": "IRFZ34",
+          "page": 2,
+          "score": 0.5315489592352991
+        },
+        {
+          "part": "IRFZ34",
+          "page": 6,
+          "score": 0.5311319432093703
+        },
+        {
+          "part": "IRFZ34",
+          "page": 2,
+          "score": 0.5160649987232775
+        }
+      ],
+      "seconds": 2.59,
+      "scores": {
+        "recall": [
+          1,
+          1
+        ],
+        "answer": [
+          0,
+          0
+        ],
+        "source": [
+          0,
+          0
+        ],
+        "refusal": [
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}
