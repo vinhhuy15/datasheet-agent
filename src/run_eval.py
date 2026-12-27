@@ -209,7 +209,9 @@ def main() -> None:
         sys.stderr.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser()
     parser.add_argument("--split", choices=["dev", "test"], default="dev")
-    split = parser.parse_args().split
+    parser.add_argument("--name", help="lưu thành results/<name>_<split>.json")
+    args = parser.parse_args()
+    split = args.split
 
     lines = QUESTIONS.read_text(encoding="utf-8").splitlines()
     questions = [q for q in map(json.loads, lines) if q["split"] == split]
@@ -226,15 +228,19 @@ def main() -> None:
         print("Các câu sai:\n" + "\n".join(map(describe_miss, misses)) + "\n")
     print(table(summaries))
 
+    broken = [r["id"] for r in rows if r["error"]]
     now = datetime.now()
     RESULTS.mkdir(exist_ok=True)
-    path = RESULTS / f"{split}-{now:%Y%m%d-%H%M%S}.json"
+    # Có câu lỗi API thì điểm không dùng được, đừng ghi đè lên bản có tên
+    named = args.name and not broken
+    path = RESULTS / (
+        f"{args.name}_{split}.json" if named else f"{split}-{now:%Y%m%d-%H%M%S}.json"
+    )
     report = {"time": now.isoformat(timespec="seconds"), "split": split, "model": LLM,
               "top_k": TOP_K, "summary": summaries, "questions": rows}
     path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"\nChi tiết: {path.relative_to(ROOT)}")
 
-    broken = [r["id"] for r in rows if r["error"]]
     if broken:
         sys.exit(f"CẢNH BÁO: {len(broken)} câu bị lỗi khi gọi Gemini ({', '.join(broken)}), "
                  "đang tính là sai. Đừng dùng điểm này để so sánh.")
